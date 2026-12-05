@@ -1,0 +1,195 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tor Stegny iCal//Aktywna Warszawa 2026-2027//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tor Stegny — Pełny harmonogram
+X-WR-CALDESC:Pełny harmonogram Toru Łyżwiarskiego Stegny: ślizgawki\, t
+ reningi klubowe oraz wydarzenia specjalne (sezon 2026/2027).
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+X-LIC-LOCATION:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:slizgawka-pn-pt-poranna-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261201T083000
+DTEND;TZID=Europe/Warsaw:20261201T143000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20270314T225959Z
+EXDATE;TZID=Europe/Warsaw:20261225T083000,20270101T083000,20270106T083000
+SUMMARY:Ślizgawka poranna (godziny wyciszenia)
+DESCRIPTION:Ślizgawka dla klientów indywidualnych — godziny wyciszenia.
+ \nOśrodek Stegny (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/akt
+ ywna-warszawa/osrodek-stegny\nHarmonogram dostępności: https://sport.um.
+ warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:SLIZGAWKI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:slizgawka-pn-pt-wieczorna-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261201T184500
+DTEND;TZID=Europe/Warsaw:20261201T204500
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20270314T225959Z
+EXDATE;TZID=Europe/Warsaw:20261224T184500,20261225T184500,20261231T184500
+SUMMARY:Ślizgawka publiczna
+DESCRIPTION:Ślizgawka publiczna dla klientów indywidualnych.\nOśrodek St
+ egny (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/aktywna-warszawa
+ /osrodek-stegny\nHarmonogram dostępności: https://sport.um.warszawa.pl/w
+ aw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:SLIZGAWKI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:slizgawka-sb-nd-1200-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261205T120000
+DTEND;TZID=Europe/Warsaw:20261205T140000
+RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL=20270314T225959Z
+SUMMARY:Ślizgawka publiczna (godziny wyciszenia)
+DESCRIPTION:Ślizgawka weekendowa dla klientów indywidualnych — godziny 
+ wyciszenia.\nOśrodek Stegny (Aktywna Warszawa): https://sport.um.warszawa
+ .pl/waw/aktywna-warszawa/osrodek-stegny\nHarmonogram dostępności: https:
+ //sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:SLIZGAWKI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:slizgawka-sb-nd-1500-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261205T150000
+DTEND;TZID=Europe/Warsaw:20261205T170000
+RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL=20270314T225959Z
+SUMMARY:Ślizgawka publiczna
+DESCRIPTION:Ślizgawka weekendowa dla klientów indywidualnych.\nOśrodek S
+ tegny (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/aktywna-warszaw
+ a/osrodek-stegny\nHarmonogram dostępności: https://sport.um.warszawa.pl/
+ waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:SLIZGAWKI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:slizgawka-sb-nd-1800-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261205T180000
+DTEND;TZID=Europe/Warsaw:20261205T200000
+RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL=20270314T225959Z
+SUMMARY:Ślizgawka publiczna
+DESCRIPTION:Ślizgawka weekendowa dla klientów indywidualnych.\nOśrodek S
+ tegny (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/aktywna-warszaw
+ a/osrodek-stegny\nHarmonogram dostępności: https://sport.um.warszawa.pl/
+ waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:SLIZGAWKI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:treningi-pn-pt-1545-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261201T154500
+DTEND;TZID=Europe/Warsaw:20261201T180000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20270314T225959Z
+EXDATE;TZID=Europe/Warsaw:20261224T154500,20261225T154500,20261231T154500
+SUMMARY:Treningi klubowe
+DESCRIPTION:Treningi klubowe na Torze Łyżwiarskim Stegny.\nOśrodek Stegn
+ y (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/aktywna-warszawa/os
+ rodek-stegny\nHarmonogram dostępności: https://sport.um.warszawa.pl/waw/
+ aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:TRENINGI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:treningi-sb-nd-0830-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261205T083000
+DTEND;TZID=Europe/Warsaw:20261205T111500
+RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL=20270314T225959Z
+EXDATE;TZID=Europe/Warsaw:20261226T083000
+SUMMARY:Treningi klubowe
+DESCRIPTION:Poranne treningi klubowe na Torze Łyżwiarskim Stegny.\nOśrod
+ ek Stegny (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/aktywna-war
+ szawa/osrodek-stegny\nHarmonogram dostępności: https://sport.um.warszawa
+ .pl/waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:TRENINGI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:treningi-sb-nd-2030-2026-2027@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20261205T203000
+DTEND;TZID=Europe/Warsaw:20261205T220000
+RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL=20270314T225959Z
+SUMMARY:Treningi klubowe
+DESCRIPTION:Wieczorne treningi klubowe na Torze Łyżwiarskim Stegny.\nOśr
+ odek Stegny (Aktywna Warszawa): https://sport.um.warszawa.pl/waw/aktywna-w
+ arszawa/osrodek-stegny\nHarmonogram dostępności: https://sport.um.warsza
+ wa.pl/waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:TRENINGI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:override-20270106-1200-061d7552a7c6@stegny-ical
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Warsaw:20270106T120000
+DTEND;TZID=Europe/Warsaw:20270106T143000
+SUMMARY:Ślizgawka poranna (godziny wyciszenia — otwarte od 12:00)
+DESCRIPTION:Święto Trzech Króli: obiekt nieczynny 08:30–12:00\, otwart
+ y od 12:00.\nOśrodek Stegny (Aktywna Warszawa): https://sport.um.warszawa
+ .pl/waw/aktywna-warszawa/osrodek-stegny\nHarmonogram dostępności: https:
+ //sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnosci
+LOCATION:Tor Łyżwiarski Stegny\, ul. Inspektowa 1\, 02-711 Warszawa
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnos
+ ci
+CATEGORIES:SLIZGAWKI
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
