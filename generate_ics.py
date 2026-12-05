@@ -30,6 +30,11 @@ from pdf_parser import (
     parse_pdf_bytes,
     parse_pdf_file,
 )
+from torwar_parser import (
+    TORWAR_TICKETS_URL,
+    TORWAR_URL,
+    fetch_torwar_closures,
+)
 
 TZID = "Europe/Warsaw"
 PRODID = "-//Tor Stegny iCal//Aktywna Warszawa 2026-2027//PL"
@@ -240,6 +245,62 @@ HOLIDAY_ADJUSTED_EVENTS: tuple[OverrideEvent, ...] = (
     ),
 )
 
+# ---------------------------------------------------------------------------
+# COS Torwar Lodowisko (Torwar II) — sezon 2026/2027
+# ---------------------------------------------------------------------------
+TORWAR_LOCATION = "COS Torwar Lodowisko, ul. Łazienkowska 6a, 00-449 Warszawa"
+TORWAR_SEASON_START = date(2026, 9, 1)
+TORWAR_SEASON_END = date(2027, 4, 30)
+# 2027-04-30 23:59:59 CEST (UTC+2) = 2027-04-30 21:59:59Z
+TORWAR_SEASON_UNTIL_UTC = "20270430T215959Z"
+TORWAR_KNOWN_CLOSURES: frozenset[date] = frozenset({date(2026, 11, 1)})
+
+TORWAR_SERIES: tuple[RecurringSeries, ...] = (
+    RecurringSeries(
+        series_id="torwar-wt-czw-2000",
+        category="slizgawki",
+        weekdays=(1, 3),  # Wtorek, Czwartek
+        start_time=time(20, 0),
+        end_time=time(21, 30),
+        summary="Ślizgawka ogólnodostępna (COS Torwar)",
+        description=(
+            "Ogólnodostępna ślizgawka w COS Torwar Lodowisko (operator: Piruet S.C.).\n"
+            "Kasa, wypożyczalnia i ostrzalnia otwierane są 30 min przed rozpoczęciem.\n"
+            f"Informacje: {TORWAR_URL}\n"
+            f"Bilety online: {TORWAR_TICKETS_URL}"
+        ),
+    ),
+    RecurringSeries(
+        series_id="torwar-sb-nd-1830",
+        category="slizgawki",
+        weekdays=(5, 6),  # Sobota, Niedziela
+        start_time=time(18, 30),
+        end_time=time(20, 0),
+        summary="Ślizgawka ogólnodostępna (COS Torwar)",
+        description=(
+            "Wieczorna ślizgawka ogólnodostępna w COS Torwar Lodowisko (operator: Piruet S.C.).\n"
+            "Kasa, wypożyczalnia i ostrzalnia otwierane są 30 min przed rozpoczęciem.\n"
+            f"Informacje: {TORWAR_URL}\n"
+            f"Bilety online: {TORWAR_TICKETS_URL}"
+        ),
+    ),
+    RecurringSeries(
+        series_id="torwar-nd-1100",
+        category="slizgawki",
+        weekdays=(6,),  # Niedziela
+        start_time=time(11, 0),
+        end_time=time(12, 30),
+        summary="Ślizgawka poranna — strefa dla dzieci (COS Torwar)",
+        description=(
+            "Poranna ślizgawka ogólnodostępna z wydzieloną częścią lodowiska "
+            "dla dzieci i osób uczących się jeździć (operator: Piruet S.C.).\n"
+            "Kasa, wypożyczalnia i ostrzalnia otwierane są 30 min przed rozpoczęciem.\n"
+            f"Informacje: {TORWAR_URL}\n"
+            f"Bilety online: {TORWAR_TICKETS_URL}"
+        ),
+    ),
+)
+
 
 def escape_ical_text(text: str) -> str:
     """Escapuje tekst zgodnie z RFC 5545 sekcja 3.3.11."""
@@ -356,8 +417,13 @@ def _recurring_vevent_lines(
     series: RecurringSeries,
     exdates: Sequence[date],
     dtstamp: str,
+    *,
+    season_start: date = SEASON_START,
+    until_utc: str = SEASON_UNTIL_UTC,
+    location: str = LOCATION,
+    source_url: str = SOURCE_SCHEDULE_URL,
 ) -> list[str]:
-    first_date = _first_date_for_weekdays(SEASON_START, series.weekdays)
+    first_date = _first_date_for_weekdays(season_start, series.weekdays)
     byday = ",".join(ICAL_WEEKDAYS[w] for w in series.weekdays)
     uid = f"{series.series_id}-2026-2027@stegny-ical"
 
@@ -367,7 +433,7 @@ def _recurring_vevent_lines(
         f"DTSTAMP:{dtstamp}",
         f"DTSTART;TZID={TZID}:{_fmt_local_dt(first_date, series.start_time)}",
         f"DTEND;TZID={TZID}:{_fmt_local_dt(first_date, series.end_time)}",
-        f"RRULE:FREQ=WEEKLY;BYDAY={byday};UNTIL={SEASON_UNTIL_UTC}",
+        f"RRULE:FREQ=WEEKLY;BYDAY={byday};UNTIL={until_utc}",
     ]
     if exdates:
         ex_vals = ",".join(_fmt_local_dt(d, series.start_time) for d in exdates)
@@ -376,8 +442,8 @@ def _recurring_vevent_lines(
         [
             f"SUMMARY:{escape_ical_text(series.summary)}",
             f"DESCRIPTION:{escape_ical_text(series.description)}",
-            f"LOCATION:{escape_ical_text(LOCATION)}",
-            f"URL:{SOURCE_SCHEDULE_URL}",
+            f"LOCATION:{escape_ical_text(location)}",
+            f"URL:{source_url}",
             f"CATEGORIES:{escape_ical_text(series.category.upper())}",
             "STATUS:CONFIRMED",
             "TRANSP:OPAQUE",
@@ -472,12 +538,60 @@ def build_calendar_ics(
     return "\r\n".join(folded) + "\r\n"
 
 
+def build_torwar_calendar_ics(
+    extra_closures: set[date] | None = None,
+    dtstamp: str = DEFAULT_DTSTAMP,
+) -> str:
+    """Buduje kompletny dokument RFC 5545 (.ics) dla COS Torwar Lodowisko."""
+    closures = set(TORWAR_KNOWN_CLOSURES)
+    if extra_closures:
+        closures.update(extra_closures)
+
+    lines: list[str] = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        f"PRODID:{PRODID}",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{escape_ical_text('COS Torwar — Ślizgawki')}",
+        f"X-WR-CALDESC:{escape_ical_text('Ogólnodostępne ślizgawki w COS Torwar Lodowisko (ul. Łazienkowska 6a, Warszawa, sezon 2026/2027).')}",
+        f"X-WR-TIMEZONE:{TZID}",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+        "X-PUBLISHED-TTL:PT12H",
+    ]
+    lines.extend(_vtimezone_lines())
+
+    for series in TORWAR_SERIES:
+        exdates = sorted(
+            d
+            for d in closures
+            if TORWAR_SEASON_START <= d <= TORWAR_SEASON_END
+            and d.weekday() in series.weekdays
+        )
+        lines.extend(
+            _recurring_vevent_lines(
+                series,
+                exdates,
+                dtstamp=dtstamp,
+                season_start=TORWAR_SEASON_START,
+                until_utc=TORWAR_SEASON_UNTIL_UTC,
+                location=TORWAR_LOCATION,
+                source_url=TORWAR_URL,
+            )
+        )
+
+    lines.append("END:VCALENDAR")
+    folded = [fold_ical_line(line) for line in lines]
+    return "\r\n".join(folded) + "\r\n"
+
+
 def generate_all_calendars(
     output_dir: str | Path = ".",
     schedules: Sequence[ParsedPdfSchedule] = (),
+    torwar_closures: set[date] | None = None,
     dtstamp: str = DEFAULT_DTSTAMP,
 ) -> dict[str, Path]:
-    """Generuje wszystkie trzy pliki .ics i zapisuje je na dysku."""
+    """Generuje pliki .ics (Tor Stegny + COS Torwar) i zapisuje je na dysku."""
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
@@ -524,6 +638,14 @@ def generate_all_calendars(
         file_path = out_path / filename
         file_path.write_bytes(content.encode("utf-8"))
         written[filename] = file_path
+
+    # COS Torwar Lodowisko
+    torwar_content = build_torwar_calendar_ics(
+        extra_closures=torwar_closures, dtstamp=dtstamp
+    )
+    torwar_path = out_path / "torwar-slizgawki.ics"
+    torwar_path.write_bytes(torwar_content.encode("utf-8"))
+    written["torwar-slizgawki.ics"] = torwar_path
 
     return written
 
@@ -623,9 +745,25 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(f"Błąd pobierania PDF {url}: {exc}", file=sys.stderr)
                 return 1
 
+    torwar_closures: set[date] = set()
+    if args.fetch:
+        try:
+            torwar_closures = fetch_torwar_closures()
+        except FetchError as exc:
+            if args.allow_fetch_fail:
+                print(
+                    f"Uwaga: nie udało się pobrać komunikatów COS Torwar ({exc}). "
+                    "Kontynuuję na rozkładzie bazowym.",
+                    file=sys.stderr,
+                )
+            else:
+                print(f"Błąd pobierania COS Torwar: {exc}", file=sys.stderr)
+                return 1
+
     written = generate_all_calendars(
         output_dir=args.output_dir,
         schedules=schedules,
+        torwar_closures=torwar_closures,
         dtstamp=args.dtstamp,
     )
     for name, path in written.items():

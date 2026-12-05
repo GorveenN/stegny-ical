@@ -54,6 +54,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stegny-slizgawki.ics stegny-treningi-klubowe.ics stegny-wszystko.ics
-          git commit -m "chore: update Stegny iCalendar feeds"
+          git add stegny-slizgawki.ics stegny-treningi-klubowe.ics stegny-wszystko.ics torwar-slizgawki.ics
+          git commit -m "chore: update Stegny and Torwar iCalendar feeds"
           git push

@@ -1,6 +1,6 @@
-# Tor Łyżwiarski Stegny — Kalendarze iCalendar (`.ics`)
+# Tor Łyżwiarski Stegny & COS Torwar — Kalendarze iCalendar (`.ics`)
 
-Kalendarze iCalendar (RFC 5545, strefa czasowa `Europe/Warsaw`, zakończenia linii CRLF, zawijanie linii do 75 bajtów UTF-8, deterministyczny `DTSTAMP`) z rozkładem ślizgawek i treningów na **Torze Łyżwiarskim Stegny w Warszawie** (Ośrodek Stegny, Aktywna Warszawa, ul. Inspektowa 1, 02-711 Warszawa) na **sezon zimowy 2026/2027 (`01.12.2026 – 14.03.2027`)**.
+Kalendarze iCalendar (RFC 5545, strefa czasowa `Europe/Warsaw`, zakończenia linii CRLF, zawijanie linii do 75 bajtów UTF-8, deterministyczny `DTSTAMP`) z rozkładem ślizgawek i treningów na **Torze Łyżwiarskim Stegny** (ul. Inspektowa 1, sezon `01.12.2026 – 14.03.2027`) oraz w **COS Torwar Lodowisko** (ul. Łazienkowska 6a, sezon `01.09.2026 – 30.04.2027`).
 
 ## Subskrypcja (GitHub Pages)
 
@@ -8,11 +8,20 @@ Strona z przyciskami subskrypcji (`webcal://`), kopiowania linku i pobierania:
 - https://gorveenn.github.io/stegny-ical/
 
 Bezpośrednie adresy plików `.ics`:
-- **Ślizgawki (klienci indywidualni):** `https://gorveenn.github.io/stegny-ical/stegny-slizgawki.ics`
-- **Treningi klubowe:** `https://gorveenn.github.io/stegny-ical/stegny-treningi-klubowe.ics`
-- **Pełny harmonogram (+ wydarzenia specjalne z PDF):** `https://gorveenn.github.io/stegny-ical/stegny-wszystko.ics`
+- **Tor Stegny — Ślizgawki (klienci indywidualni):** `https://gorveenn.github.io/stegny-ical/stegny-slizgawki.ics`
+- **Tor Stegny — Treningi klubowe:** `https://gorveenn.github.io/stegny-ical/stegny-treningi-klubowe.ics`
+- **Tor Stegny — Pełny harmonogram (+ wydarzenia specjalne z PDF):** `https://gorveenn.github.io/stegny-ical/stegny-wszystko.ics`
+- **COS Torwar Lodowisko — Ślizgawki:** `https://gorveenn.github.io/stegny-ical/torwar-slizgawki.ics`
 
-## Bazowy harmonogram (sezon 2026/2027)
+## COS Torwar Lodowisko (sezon 2026/2027)
+
+- **Wtorek:** `20:00–21:30`
+- **Czwartek:** `20:00–21:30`
+- **Sobota:** `18:30–20:00`
+- **Niedziela:** `11:00–12:30` (strefa dla dzieci i uczących się), `18:30–20:00`
+- Komunikaty o zamknięciach są automatycznie odczytywane ze strony [COS Torwar](https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko) przy użyciu `--fetch`. Bilety online: https://bilety.naszelodowisko.pl/MSI/mvc/pl
+
+## Tor Stegny — bazowy harmonogram (sezon 2026/2027)
 
 - **Ślizgawki (klienci indywidualni):**
   - Poniedziałek–Piątek: `08:30–14:30` (ślizgawka poranna, godziny wyciszenia), `18:45–20:45` (ślizgawka publiczna)

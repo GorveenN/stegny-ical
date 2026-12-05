@@ -10,6 +10,7 @@ from unittest import mock
 
 import generate_ics
 import pdf_parser
+import torwar_parser
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -91,9 +92,11 @@ class TestRFC5545AndBaseSchedule(unittest.TestCase):
             self.assertIn("SUMMARY", ev)
             self.assertIn("LOCATION", ev)
             if "RRULE" in ev:
-                self.assertIn(
-                    f"UNTIL={generate_ics.SEASON_UNTIL_UTC}",
-                    ev["RRULE"][0],
+                rrule = ev["RRULE"][0]
+                self.assertTrue(
+                    f"UNTIL={generate_ics.SEASON_UNTIL_UTC}" in rrule
+                    or f"UNTIL={generate_ics.TORWAR_SEASON_UNTIL_UTC}" in rrule,
+                    f"Nieoczekiwane UNTIL w RRULE: {rrule}",
                 )
         return unfolded
 
@@ -115,6 +118,7 @@ class TestRFC5545AndBaseSchedule(unittest.TestCase):
                 "stegny-slizgawki.ics",
                 "stegny-treningi-klubowe.ics",
                 "stegny-wszystko.ics",
+                "torwar-slizgawki.ics",
             }
             self.assertEqual(set(files1.keys()), expected_names)
 
@@ -186,6 +190,7 @@ class TestRFC5545AndBaseSchedule(unittest.TestCase):
             "stegny-slizgawki.ics",
             "stegny-treningi-klubowe.ics",
             "stegny-wszystko.ics",
+            "torwar-slizgawki.ics",
         ):
             path = REPO_ROOT / fname
             if path.exists():
@@ -300,10 +305,17 @@ class TestPdfParserAndExdateOverride(unittest.TestCase):
 
     def test_cli_allow_fetch_fail_falls_back_to_base_schedule(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch.object(
-                generate_ics,
-                "discover_pdf_urls",
-                side_effect=pdf_parser.FetchError("HTTP 403"),
+            with (
+                mock.patch.object(
+                    generate_ics,
+                    "discover_pdf_urls",
+                    side_effect=pdf_parser.FetchError("HTTP 403"),
+                ),
+                mock.patch.object(
+                    generate_ics,
+                    "fetch_torwar_closures",
+                    side_effect=pdf_parser.FetchError("HTTP 503"),
+                ),
             ):
                 rc = generate_ics.main(
                     ["--output-dir", tmp, "--fetch", "--allow-fetch-fail"]
@@ -312,6 +324,58 @@ class TestPdfParserAndExdateOverride(unittest.TestCase):
             self.assertTrue((Path(tmp) / "stegny-slizgawki.ics").exists())
             self.assertTrue((Path(tmp) / "stegny-treningi-klubowe.ics").exists())
             self.assertTrue((Path(tmp) / "stegny-wszystko.ics").exists())
+            self.assertTrue((Path(tmp) / "torwar-slizgawki.ics").exists())
+
+
+class TestTorwarCalendarAndParser(unittest.TestCase):
+    def test_extract_closure_dates_from_html(self) -> None:
+        sample_html = """
+        <html><body>
+          <p>UWAGA: 1 listopada 2026 r. COS Torwar Lodowisko będzie nieczynne.</p>
+          <p>W dniach 24-26 grudnia 2026 r. ślizgawki są odwołane.</p>
+          <p>Dnia 01.01.2027 brak ślizgawek ogólnodostępnych.</p>
+          <p>Zwykły komunikat z datą 15 grudnia 2026 bez słowa o zamknięciu.</p>
+        </body></html>
+        """
+        dates = torwar_parser.extract_closure_dates_from_html(sample_html)
+        self.assertEqual(
+            dates,
+            {
+                date(2026, 11, 1),
+                date(2026, 12, 24),
+                date(2026, 12, 25),
+                date(2026, 12, 26),
+                date(2027, 1, 1),
+            },
+        )
+
+    def test_torwar_calendar_schedule_and_exdates(self) -> None:
+        # 2026-11-01 to niedziela (known closure), 2026-12-24 to czwartek (extra closure)
+        ics_str = generate_ics.build_torwar_calendar_ics(
+            extra_closures={date(2026, 12, 24)}
+        )
+        events = extract_vevents(unfold_ics(ics_str.encode("utf-8")))
+        by_uid = {ev["UID"][0]: ev for ev in events}
+
+        self.assertEqual(len(events), 3)
+
+        wt_czw = by_uid["torwar-wt-czw-2000-2026-2027@stegny-ical"]
+        self.assertEqual(
+            wt_czw["EXDATE;TZID=Europe/Warsaw"][0].split(","),
+            ["20261224T200000"],
+        )
+
+        sb_nd = by_uid["torwar-sb-nd-1830-2026-2027@stegny-ical"]
+        self.assertEqual(
+            sb_nd["EXDATE;TZID=Europe/Warsaw"][0].split(","),
+            ["20261101T183000"],
+        )
+
+        nd_11 = by_uid["torwar-nd-1100-2026-2027@stegny-ical"]
+        self.assertEqual(
+            nd_11["EXDATE;TZID=Europe/Warsaw"][0].split(","),
+            ["20261101T110000"],
+        )
 
 
 if __name__ == "__main__":

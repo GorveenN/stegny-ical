@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tor Łyżwiarski Stegny — Kalendarze iCalendar (.ics) 2026/2027</title>
+  <title>Tor Stegny &amp; COS Torwar — Kalendarze iCalendar (.ics) 2026/2027</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -176,16 +176,16 @@
 <body>
   <main class="container">
     <header>
-      <span class="badge">Sezon zimowy 2026/2027 · 01.12.2026 – 14.03.2027</span>
-      <h1>Tor Łyżwiarski Stegny — Kalendarze iCalendar (.ics)</h1>
+      <span class="badge">Sezon 2026/2027 · Warszawa · Europe/Warsaw</span>
+      <h1>Tor Stegny &amp; COS Torwar — Kalendarze iCalendar (.ics)</h1>
       <p class="subtitle">
-        Ośrodek Stegny (Aktywna Warszawa), ul. Inspektowa 1, 02-711 Warszawa · strefa czasowa <code>Europe/Warsaw</code>
+        Gotowe subskrypcje <code>.ics</code> (RFC 5545) dla <strong>Toru Łyżwiarskiego Stegny</strong> (ul. Inspektowa 1) oraz <strong>COS Torwar Lodowisko</strong> (ul. Łazienkowska 6a).
       </p>
     </header>
 
     <section class="cards" aria-label="Dostępne kalendarze">
       <article class="card" data-file="stegny-slizgawki.ics">
-        <h2>⛸️ Ślizgawki (klienci indywidualni)</h2>
+        <h2>⛸️ Tor Stegny — Ślizgawki (klienci indywidualni)</h2>
         <p>Ślizgawki poranne (godziny wyciszenia) i publiczne w tygodniu oraz w weekendy, z uwzględnieniem wyłączeń świątecznych.</p>
         <div class="url-box" data-url-display></div>
         <div class="actions">
@@ -196,7 +196,7 @@
       </article>
 
       <article class="card" data-file="stegny-treningi-klubowe.ics">
-        <h2>🏁 Treningi klubowe</h2>
+        <h2>🏁 Tor Stegny — Treningi klubowe</h2>
         <p>Godziny treningów klubowych w dni powszednie oraz w soboty i niedziele, z wyłączeniami świątecznymi.</p>
         <div class="url-box" data-url-display></div>
         <div class="actions">
@@ -207,7 +207,7 @@
       </article>
 
       <article class="card" data-file="stegny-wszystko.ics">
-        <h2>📅 Pełny harmonogram</h2>
+        <h2>📅 Tor Stegny — Pełny harmonogram</h2>
         <p>Wszystkie ślizgawki, treningi klubowe oraz wydarzenia specjalne z okresowych komunikatów PDF (np. Łyżwiarskie Czwartki).</p>
         <div class="url-box" data-url-display></div>
         <div class="actions">
@@ -216,10 +216,56 @@
           <a class="btn" href="stegny-wszystko.ics" download>Pobierz .ics</a>
         </div>
       </article>
+
+      <article class="card" data-file="torwar-slizgawki.ics">
+        <h2>🏟️ COS Torwar Lodowisko — Ślizgawki</h2>
+        <p>Ogólnodostępne ślizgawki w COS Torwar Lodowisko (ul. Łazienkowska 6a, operator Piruet S.C., sezon 01.09.2026 – 30.04.2027) z automatycznym pobieraniem komunikatów o zamknięciach.</p>
+        <div class="url-box" data-url-display></div>
+        <div class="actions">
+          <a class="btn btn-primary" data-webcal-link href="#">Subskrybuj (webcal://)</a>
+          <button class="btn" type="button" data-copy-btn>Kopiuj URL</button>
+          <a class="btn" href="torwar-slizgawki.ics" download>Pobierz .ics</a>
+        </div>
+      </article>
     </section>
 
     <section class="info">
-      <h2>Bazowy rozkład godzin (sezon 2026/2027)</h2>
+      <h2>COS Torwar Lodowisko — bazowy rozkład ślizgawek (sezon 2026/2027)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dzień</th>
+            <th>Godziny ślizgawek</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Wtorek</strong></td>
+            <td>20:00–21:30</td>
+          </tr>
+          <tr>
+            <td><strong>Czwartek</strong></td>
+            <td>20:00–21:30</td>
+          </tr>
+          <tr>
+            <td><strong>Sobota</strong></td>
+            <td>18:30–20:00</td>
+          </tr>
+          <tr>
+            <td><strong>Niedziela</strong></td>
+            <td>11:00–12:30 (strefa dla dzieci i uczących się), 18:30–20:00</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 0.75rem; margin-bottom: 0; font-size: 0.9rem; color: var(--muted);">
+        Kasy i wypożyczalnia otwierane są 30 min przed rozpoczęciem sesji.
+        <a href="https://bilety.naszelodowisko.pl/MSI/mvc/pl" target="_blank" rel="noopener">Bilety online</a> ·
+        <a href="https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko" target="_blank" rel="noopener">Oficjalna strona COS Torwar</a>
+      </p>
+    </section>
+
+    <section class="info">
+      <h2>Tor Stegny — bazowy rozkład godzin (01.12.2026 – 14.03.2027)</h2>
       <table>
         <thead>
           <tr>
@@ -265,7 +311,9 @@
       Oficjalne źródła:
       <a href="https://sport.um.warszawa.pl/waw/aktywna-warszawa/osrodek-stegny" target="_blank" rel="noopener">Ośrodek Stegny (Aktywna Warszawa)</a>
       ·
-      <a href="https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnosci" target="_blank" rel="noopener">Harmonogram dostępności</a>
+      <a href="https://sport.um.warszawa.pl/waw/aktywna-warszawa/harmonogram-dostepnosci" target="_blank" rel="noopener">Harmonogram Stegny</a>
+      ·
+      <a href="https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko" target="_blank" rel="noopener">COS Torwar Lodowisko</a>
       ·
       <a href="https://github.com/GorveenN/stegny-ical" target="_blank" rel="noopener">Repozytorium GitHub</a>
     </footer>
